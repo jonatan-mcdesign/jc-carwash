@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1e2a">
+  <meta name="description" content="Diagnóstico scanner, mecánica primaria y accesorios en Peñablanca, Villa Alemana.">
+  <title>JC Car/Truck Wash | Mecánica y Diagnóstico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Luckiest+Guy&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --navy: #0b1e2a;
+      --deep: #050b10;
+      --cyan: #35D0F2;
+      --white: #fff;
+      --muted: #c2cbd5;
+      --green: #25D366;
+      --panel: rgba(8, 18, 27, .88);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding-top: 64px;
+      color: var(--white);
+      background: var(--deep);
+      font-family: "Inter", Arial, sans-serif;
+    }
+
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    .site-nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 20;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px max(20px, calc((100% - 1120px) / 2));
+      background: var(--navy);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, .35);
+    }
+
+    .site-nav-brand {
+      color: var(--cyan);
+      font-family: "Luckiest Guy", Impact, sans-serif;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .site-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px 18px;
+    }
+
+    .site-nav-links a {
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .site-nav-links a:hover,
+    .site-nav-links a:focus-visible,
+    .site-nav-links a[aria-current="page"] { color: var(--cyan); }
+
+    .page-hero {
+      min-height: 300px;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 14px;
+      padding: 46px 20px;
+      text-align: center;
+      background:
+        linear-gradient(rgba(0, 0, 0, .72), rgba(0, 0, 0, .8)),
+        url("./fondo-carwash.png") center 48% / cover no-repeat;
+    }
+
+    .hero-logo {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+    }
+
+    h1, h2, h3 {
+      color: var(--white);
+      font-family: "Luckiest Guy", Impact, sans-serif;
+      font-weight: 400;
+      letter-spacing: .5px;
+      text-shadow: 3px 3px 0 #000, 0 0 12px rgba(53, 208, 242, .86);
+    }
+
+    .page-hero h1 {
+      margin: 0;
+      color: var(--cyan);
+      font-size: clamp(36px, 7vw, 58px);
+    }
+
+    main { padding-bottom: 48px; }
+
+    .section {
+      width: min(1000px, calc(100% - 36px));
+      margin: auto;
+      padding: 48px 0;
+      scroll-margin-top: 78px;
+    }
+
+    .section-title {
+      margin: 0 0 22px;
+      color: var(--cyan);
+      font-size: clamp(28px, 5vw, 42px);
+      text-align: center;
+    }
+
+    .card {
+      padding: clamp(20px, 4vw, 30px);
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 16px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, .24);
+    }
+
+    .service-list { display: grid; gap: 10px; margin: 0; padding: 0; border: 0; }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    .service-choice {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .service-choice input { width: 20px; min-height: 20px; accent-color: var(--cyan); }
+    .service-name { font-weight: 700; }
+    .service-unit-price { color: var(--cyan); font-size: 14px; font-weight: 700; white-space: nowrap; }
+
+    .side-count {
+      min-height: 42px;
+      padding: 8px 10px;
+    }
+
+    .side-count:disabled { opacity: .48; }
+
+    .quote-total {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 24px;
+      padding: 18px 0;
+      border-top: 1px solid rgba(255, 255, 255, .18);
+      font-weight: 700;
+    }
+
+    .quote-total strong {
+      color: var(--cyan);
+      font-size: clamp(24px, 5vw, 32px);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 10px;
+    }
+
+    .field { display: grid; gap: 8px; }
+    .field-wide { grid-column: 1 / -1; }
+
+    .field label {
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .field input {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      color: var(--white);
+      background: #07131c;
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 9px;
+      font: inherit;
+    }
+
+    input[type="datetime-local"] { color-scheme: dark; }
+
+    .btn {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 20px;
+      border: 0;
+      border-radius: 9px;
+      font: inherit;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: filter .2s ease, transform .2s ease;
+    }
+
+    .btn:hover { filter: brightness(1.08); transform: translateY(-2px); }
+    .btn-whatsapp { color: #04220f; background: var(--green); }
+    .btn-cyan { color: #03151c; background: var(--cyan); }
+    .booking-submit { width: 100%; margin-top: 8px; }
+
+    .quote-status {
+      min-height: 22px;
+      margin: 10px 0 0;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .labor-warning {
+      margin: 22px 0 0;
+      padding: clamp(20px, 4vw, 30px);
+      color: #fff;
+      background: rgba(53, 208, 242, .13);
+      border: 2px solid var(--cyan);
+      border-radius: 14px;
+      font-size: clamp(18px, 3.4vw, 23px);
+      font-weight: 800;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .consult-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .consult-card h3 {
+      margin: 0 0 10px;
+      color: var(--cyan);
+      font-size: 26px;
+    }
+
+    .consult-card p { margin: 0 0 18px; color: var(--muted); line-height: 1.6; }
+
+    #galeria { scroll-margin-top: 84px; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .gallery-item {
+      min-height: 190px;
+      overflow: hidden;
+      background: rgba(8, 18, 27, .88);
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 15px;
+    }
+
+    .gallery-item img {
+      display: block;
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+
+    .gallery-placeholder {
+      display: grid;
+      min-height: 190px;
+      place-items: center;
+      padding: 16px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .gallery-placeholder[hidden] { display: none; }
+
+    .back-link { margin: 0; text-align: center; }
+
+    .footer {
+      padding: 24px 18px 90px;
+      color: var(--muted);
+      background: #07131c;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .footer a { color: var(--cyan); }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 30;
+      min-height: 54px;
+      padding: 14px 18px;
+      color: #04220f;
+      background: var(--green);
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .whatsapp-float:hover { filter: brightness(1.08); }
+
+    @media (max-width: 700px) {
+      body { padding-top: 100px; }
+      .site-nav {
+        min-height: 100px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 14px;
+      }
+      .site-nav-links { justify-content: center; gap: 6px 14px; }
+      .site-nav-links a { font-size: 13px; }
+      .page-hero { min-height: 270px; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 520px) {
+      .service-row { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+      .service-unit-price { grid-column: 1; grid-row: 2; padding-left: 32px; }
+      .side-count { grid-column: 2; grid-row: 1 / span 2; }
+      .form-grid, .consult-grid { grid-template-columns: 1fr; }
+      .field-wide { grid-column: auto; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .section { padding: 38px 0; }
+      .whatsapp-float { right: 12px; bottom: 12px; min-height: 48px; padding: 12px 15px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Navegación principal">
+    <b class="site-nav-brand">JC CAR / TRUCK WASH</b>
+    <div class="site-nav-links">
+      <a href="./index.html">Lavado</a>
+      <a href="./mecanica.html" aria-current="page">Mecánica y Diagnóstico</a>
+      <a href="#galeria">Galería</a>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <img class="hero-logo" src="./logo-jc-carwash.png" alt="Logo de JC Car/Truck Wash">
+    <h1>Diagnóstico y Mecánica</h1>
+  </header>
+
+  <main>
+    <section class="section" aria-labelledby="quote-title">
+      <h2 class="section-title" id="quote-title">Cotizador de mecánica</h2>
+      <form class="card" id="mechanicForm">
+        <fieldset class="service-list">
+          <legend class="visually-hidden">Selecciona los trabajos</legend>
+          <div class="service-row">
+            <label class="service-choice" for="inspection">
+              <input class="service-check" id="inspection" type="checkbox" data-service="Inspección" data-price="15000">
+              <span class="service-name">Inspección</span>
+            </label>
+            <span class="service-unit-price">$15.000</span>
+          </div>
+
+          <div class="service-row">
+            <label class="service-choice" for="brakePads">
+              <input class="service-check" id="brakePads" type="checkbox" data-service="Cambio de pastillas" data-price="30000" data-sided>
+              <span class="service-name">Cambio de pastillas</span>
+            </label>
+            <select class="side-count" data-for="brakePads" aria-label="Lados para cambio de pastillas" disabled>
+              <option value="1">1 lado</option>
+              <option value="2">2 lados</option>
+            </select>
+            <span class="service-unit-price">$30.000 por lado</span>
+          </div>
+
+          <div class="service-row">
+            <label class="service-choice" for="shockFrontLeft">
+              <input class="service-check" id="shockFrontLeft" type="checkbox" data-service="Amortiguador delantero izquierdo" data-price="30000">
+              <span class="service-name">Amortiguador delantero izquierdo</span>
+            </label>
+            <span class="service-unit-price">$30.000</span>
+          </div>
+
+          <div class="service-row">
+            <label class="service-choice" for="shockFrontRight">
+              <input class="service-check" id="shockFrontRight" type="checkbox" data-service="Amortiguador delantero derecho" data-price="30000">
+              <span class="service-name">Amortiguador delantero derecho</span>
+            </label>
+            <span class="service-unit-price">$30.000</span>
+          </div>
+
+          <div class="service-row">
+            <label class="service-choice" for="shockRearLeft">
+              <input class="service-check" id="shockRearLeft" type="checkbox" data-service="Amortiguador trasero izquierdo" data-price="30000">
+              <span class="service-name">Amortiguador trasero izquierdo</span>
+            </label>
+            <span class="service-unit-price">$30.000</span>
+          </div>
+
+          <div class="service-row">
+            <label class="service-choice" for="shockRearRight">
+              <input class="service-check" id="shockRearRight" type="checkbox" data-service="Amortiguador trasero derecho" data-price="30000">
+              <span class="service-name">Amortiguador trasero derecho</span>
+            </label>
+            <span class="service-unit-price">$30.000</span>
+          </div>
+
+          <div class="service-row">
+            <label class="service-choice" for="brakeDiscs">
+              <input class="service-check" id="brakeDiscs" type="checkbox" data-service="Cambio de discos de freno" data-price="30000" data-sided>
+              <span class="service-name">Cambio de discos de freno</span>
+            </label>
+            <select class="side-count" data-for="brakeDiscs" aria-label="Lados para cambio de discos de freno" disabled>
+              <option value="1">1 lado</option>
+              <option value="2">2 lados</option>
+            </select>
+            <span class="service-unit-price">$30.000 por lado</span>
+          </div>
+
+          <div class="service-row">
+            <label class="service-choice" for="oil">
+              <input class="service-check" id="oil" type="checkbox" data-service="Cambio de aceite" data-price="20000">
+              <span class="service-name">Cambio de aceite</span>
+            </label>
+            <span class="service-unit-price">$20.000</span>
+          </div>
+
+          <div class="service-row">
+            <label class="service-choice" for="sparkPlugs">
+              <input class="service-check" id="sparkPlugs" type="checkbox" data-service="Cambio de bujías" data-price="10000">
+              <span class="service-name">Cambio de bujías</span>
+            </label>
+            <span class="service-unit-price">$10.000</span>
+          </div>
+
+          <div class="service-row">
+            <label class="service-choice" for="sparkPlugWires">
+              <input class="service-check" id="sparkPlugWires" type="checkbox" data-service="Cambio de cables de bujías" data-price="10000">
+              <span class="service-name">Cambio de cables de bujías</span>
+            </label>
+            <span class="service-unit-price">$10.000</span>
+          </div>
+
+          <div class="service-row">
+            <label class="service-choice" for="filters">
+              <input class="service-check" id="filters" type="checkbox" data-service="Cambio de filtros varios (aire/combustible)" data-price="10000">
+              <span class="service-name">Cambio filtros varios (aire/combustible)</span>
+            </label>
+            <span class="service-unit-price">$10.000</span>
+          </div>
+        </fieldset>
+
+        <div class="quote-total">
+          <span>Total mano de obra</span>
+          <strong id="mechanicTotal" aria-live="polite">$0</strong>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="customerName">Nombre</label>
+            <input id="customerName" name="customerName" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="plate">Patente</label>
+            <input id="plate" name="plate" autocomplete="off" placeholder="Ej: ABCD12" required>
+          </div>
+          <div class="field field-wide">
+            <label for="appointment">Fecha y hora</label>
+            <input id="appointment" name="appointment" type="datetime-local" required>
+          </div>
+        </div>
+
+        <button class="btn btn-whatsapp booking-submit" type="submit">Agendar por WhatsApp</button>
+        <p class="quote-status" id="quoteStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="labor-warning">Precios solo mano de obra. No incluye aceite, filtro ni repuestos. Se cotizan aparte según tu vehículo.</p>
+    </section>
+
+    <section class="section" aria-label="Consultas por WhatsApp">
+      <div class="consult-grid">
+        <article class="card consult-card">
+          <h3>Scanner / Diagnóstico</h3>
+          <p>Consulta por diagnóstico y borrado de códigos.</p>
+          <a class="btn btn-whatsapp" href="https://wa.me/569XXXXXXXX?text=Hola%2C%20quiero%20consultar%20por%20Scanner%20%2F%20Diagn%C3%B3stico." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+        </article>
+        <article class="card consult-card">
+          <h3>Accesorios</h3>
+          <p>Consulta por instalación y venta de accesorios.</p>
+          <a class="btn btn-whatsapp" href="https://wa.me/569XXXXXXXX?text=Hola%2C%20quiero%20consultar%20por%20accesorios." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="galeria" aria-labelledby="gallery-title">
+      <h2 class="section-title" id="gallery-title">Galería</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item"><img src="./img/foto1.jpg" alt="Trabajo de mecánica, foto 1"><div class="gallery-placeholder" hidden>Foto pendiente: img/foto1.jpg</div></div>
+        <div class="gallery-item"><img src="./img/foto2.jpg" alt="Trabajo de mecánica, foto 2"><div class="gallery-placeholder" hidden>Foto pendiente: img/foto2.jpg</div></div>
+        <div class="gallery-item"><img src="./img/foto3.jpg" alt="Trabajo de mecánica, foto 3"><div class="gallery-placeholder" hidden>Foto pendiente: img/foto3.jpg</div></div>
+        <div class="gallery-item"><img src="./img/foto4.jpg" alt="Trabajo de mecánica, foto 4"><div class="gallery-placeholder" hidden>Foto pendiente: img/foto4.jpg</div></div>
+        <div class="gallery-item"><img src="./img/foto5.jpg" alt="Trabajo de mecánica, foto 5"><div class="gallery-placeholder" hidden>Foto pendiente: img/foto5.jpg</div></div>
+        <div class="gallery-item"><img src="./img/foto6.jpg" alt="Trabajo de mecánica, foto 6"><div class="gallery-placeholder" hidden>Foto pendiente: img/foto6.jpg</div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="back-link">
+        <a class="btn btn-cyan" href="./index.html">Volver al Lavado y Agendar</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © 2026 JC Car/Truck Wash · Diseño web:
+    <a href="https://wa.me/569XXXXXXXX?text=Hola,%20vi%20la%20p%C3%A1gina%20de%20JC%20Car/Truck%20Wash%20y%20quiero%20una%20para%20mi%20negocio" target="_blank" rel="noopener noreferrer">MC Design</a>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/569XXXXXXXX?text=Hola%2C%20quiero%20consultar%20por%20mec%C3%A1nica%20en%20JC%20Car%2FTruck%20Wash." target="_blank" rel="noopener noreferrer" aria-label="Contactar a JC Car/Truck Wash por WhatsApp">WhatsApp</a>
+
+  <script>
+    const WHATSAPP_NUMBER = "569XXXXXXXX";
+    const currency = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 0 });
+    const form = document.getElementById("mechanicForm");
+    const serviceChecks = [...document.querySelectorAll(".service-check")];
+    const sideSelectors = [...document.querySelectorAll(".side-count")];
+    const statusMessage = document.getElementById("quoteStatus");
+
+    function formatPrice(amount) {
+      return "$" + currency.format(amount);
+    }
+
+    function updateQuote() {
+      let total = 0;
+      const selectedServices = [];
+
+      serviceChecks.forEach((checkbox) => {
+        const sideSelector = sideSelectors.find((select) => select.dataset.for === checkbox.id);
+        if (sideSelector) sideSelector.disabled = !checkbox.checked;
+        if (!checkbox.checked) return;
+
+        const unitPrice = Number(checkbox.dataset.price);
+        if (!Number.isFinite(unitPrice)) {
+          throw new Error(`Precio no válido para ${checkbox.dataset.service}.`);
+        }
+
+        const sides = sideSelector ? Number(sideSelector.value) : 1;
+        const price = unitPrice * sides;
+        total += price;
+        const sidesText = checkbox.hasAttribute("data-sided")
+          ? ` (${sides} ${sides === 1 ? "lado" : "lados"})`
+          : "";
+        selectedServices.push(`${checkbox.dataset.service}${sidesText}: ${formatPrice(price)}`);
+      });
+
+      document.getElementById("mechanicTotal").textContent = formatPrice(total);
+      return { total, selectedServices };
+    }
+
+    serviceChecks.forEach((checkbox) => checkbox.addEventListener("change", updateQuote));
+    sideSelectors.forEach((select) => select.addEventListener("change", updateQuote));
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const { total, selectedServices } = updateQuote();
+      if (selectedServices.length === 0) {
+        statusMessage.textContent = "Selecciona al menos un servicio para continuar.";
+        return;
+      }
+
+      statusMessage.textContent = "";
+      const laborNote = "Precios solo mano de obra. No incluye aceite, filtro ni repuestos. Se cotizan aparte según tu vehículo.";
+      const message = [
+        "Hola JC Car/Truck Wash, quiero agendar mecánica:",
+        ...selectedServices,
+        `Total mano de obra: ${formatPrice(total)}`,
+        `Nombre: ${document.getElementById("customerName").value.trim()}`,
+        `Patente: ${document.getElementById("plate").value.trim()}`,
+        `Fecha y hora: ${document.getElementById("appointment").value}`,
+        laborNote
+      ].join("\n");
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    });
+
+    document.querySelectorAll(".gallery-item img").forEach((image) => {
+      image.addEventListener("error", () => {
+        image.hidden = true;
+        image.nextElementSibling.hidden = false;
+      }, { once: true });
+    });
+
+    updateQuote();
+  </script>
+</body>
+</html>

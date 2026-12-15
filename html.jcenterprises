@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#03070c">
+  <title>Servicios | JC CAR / TRUCK WASH</title>
+  <style>
+    @font-face {
+      font-family: "Luckiest Guy";
+      src: url("./luckiest-guy.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      background:
+        linear-gradient(90deg, rgba(3, 7, 12, .94), rgba(3, 7, 12, .66)),
+        url("./fondo-carwash.png") center 48% / cover fixed no-repeat;
+    }
+
+    .brand-bar,
+    header, main, footer {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    .brand-bar {
+      width: 100%;
+      background: transparent;
+    }
+
+    .brand-inner {
+      width: min(1120px, calc(100% - 40px));
+      min-height: 210px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: #fff;
+    }
+
+    .brand-logo {
+      width: 190px;
+      height: 190px;
+      flex: 0 0 auto;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .brand-name {
+      color: #fff;
+      font-family: "Luckiest Guy", Impact, sans-serif;
+      font-size: clamp(30px, 5vw, 56px);
+      line-height: .98;
+      text-shadow: 3px 3px 0 #000, 0 0 12px rgba(53, 208, 242, .85);
+    }
+
+    header {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 24px;
+      border-bottom: 1px solid rgba(255,255,255,.16);
+    }
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 15px 20px;
+      background: #0b1e2a;
+    }
+
+    .site-nav-brand {
+      color: #35d0f2;
+      font-family: "Luckiest Guy", Impact, sans-serif;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .site-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px 15px;
+    }
+
+    .site-nav-links a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .site-nav-links a:hover,
+    .site-nav-links a:focus-visible {
+      color: #35d0f2;
+    }
+
+    header nav { display: flex; gap: 12px; }
+    header nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 15px;
+      color: #061019;
+      background: #35D0F2;
+      border: 1px solid rgba(255,255,255,.32);
+      border-radius: 7px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 800;
+      transition: background .2s ease, transform .2s ease;
+    }
+    header nav a:hover, header nav a.active {
+      color: #061019;
+      background: #8be8ff;
+      transform: translateY(-2px);
+    }
+    header nav .nav-cart {
+      padding: 12px 20px;
+      font-size: 17px;
+      box-shadow: 0 0 0 2px rgba(53, 208, 242, .22);
+    }
+    header nav a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+    main { padding: 76px 0 64px; }
+
+    .eyebrow {
+      color: #56c8ff;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 700px;
+      margin: 14px 0;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: .98;
+      letter-spacing: -2px;
+    }
+
+    .intro {
+      max-width: 540px;
+      color: #c2cbd5;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 48px;
+    }
+
+    .card {
+      min-height: 220px;
+      padding: 26px;
+      background: rgba(8, 14, 21, .76);
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+    }
+
+    .number {
+      color: #56c8ff;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    h2 {
+      margin: 22px 0 10px;
+      color: #fff;
+      font-family: "Luckiest Guy", Impact, sans-serif;
+      font-size: 21px;
+      font-weight: 400;
+      letter-spacing: .4px;
+      text-shadow: 2px 2px 0 #000, 0 0 9px rgba(53, 208, 242, .78);
+    }
+    .card p { color: #b7c1cc; line-height: 1.6; margin: 0; }
+
+    .mechanics-promo {
+      margin-top: 20px;
+    }
+
+    .mechanics-promo-card {
+      max-width: 640px;
+      min-height: 0;
+      margin: 0 auto;
+    }
+
+    .mechanics-promo-card h3 {
+      margin: 0;
+      font-size: 21px;
+    }
+
+    .mechanics-promo-card p {
+      margin-top: 12px;
+    }
+
+    .mechanics-promo-card .contact {
+      margin-top: 18px;
+    }
+
+    .contact {
+      display: inline-block;
+      margin-top: 32px;
+      padding: 14px 22px;
+      color: #061019;
+      background: #56c8ff;
+      border-radius: 5px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .contact:hover { background: #8bdcff; transform: translateY(-2px); }
+    a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+    .vehicle-catalog {
+      margin-top: 56px;
+      scroll-margin-top: 24px;
+    }
+
+    .vehicle-catalog > h2 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 36px);
+    }
+
+    .vehicle-catalog-intro {
+      max-width: 620px;
+      color: #c2cbd5;
+      line-height: 1.6;
+    }
+
+    .vehicle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .vehicle-card {
+      display: flex;
+      min-height: 340px;
+      flex-direction: column;
+      padding: 20px;
+      background: rgba(8, 14, 21, .82);
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+    }
+
+    .vehicle-illustration {
+      display: block;
+      width: 100%;
+      height: 106px;
+      margin: 0 auto 12px;
+    }
+
+    .vehicle-photo {
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .vehicle-card h3 {
+      margin: 0 0 6px;
+      font-size: 19px;
+    }
+
+    .vehicle-price {
+      color: #56c8ff;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .vehicle-card p {
+      margin: 8px 0 14px;
+      color: #b7c1cc;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .vehicle-card .vehicle-includes-title {
+      margin: 8px 0 6px;
+      color: #e4eaf0;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .vehicle-includes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      margin: 0 0 16px;
+      padding: 0;
+      color: #b7c1cc;
+      font-size: 12px;
+      line-height: 1.4;
+      list-style: none;
+    }
+
+    .vehicle-includes li::before {
+      content: "✓";
+      margin-right: 5px;
+      color: #56c8ff;
+    }
+
+    .vehicle-select {
+      width: 100%;
+      margin-top: auto;
+      padding: 10px 12px;
+      color: #061019;
+      background: #f28a24;
+      border: 0;
+      border-radius: 5px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .vehicle-select:hover { background: #ffad52; }
+    .vehicle-select[aria-pressed="true"] { background: #56c8ff; }
+    .vehicle-select:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+    .vehicle-sprite {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .booking {
+      margin-top: 72px;
+      scroll-margin-top: 24px;
+    }
+
+    .booking > h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 38px);
+    }
+
+    .booking-intro {
+      max-width: 620px;
+      color: #c2cbd5;
+      line-height: 1.6;
+    }
+
+    .booking-card {
+      max-width: 640px;
+      min-height: 0;
+      margin: 28px auto 0;
+    }
+
+    .detailing {
+      max-width: 640px;
+      margin: 38px auto 0;
+      scroll-margin-top: 24px;
+    }
+
+    .detailing > h2 {
+      margin: 0 0 16px;
+      color: #35D0F2;
+      font-size: clamp(26px, 4vw, 34px);
+    }
+
+    .detailing-options {
+      display: grid;
+      gap: 0;
+    }
+
+    .detailing-option {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+      color: #e4eaf0;
+      border-bottom: 1px solid rgba(255,255,255,.14);
+      line-height: 1.5;
+      cursor: pointer;
+    }
+
+    .detailing-option:last-child { border-bottom: 0; }
+
+    .detailing-option span:first-child {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .detailing-option input {
+      width: 18px;
+      height: 18px;
+      margin: 2px 0 0;
+      flex: 0 0 auto;
+      accent-color: #35D0F2;
+    }
+
+    .detailing-price {
+      color: #35D0F2;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .booking-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 22px;
+      padding: 5px;
+      background: rgba(0, 0, 0, .35);
+      border-radius: 9px;
+    }
+
+    .booking-tab {
+      padding: 12px 10px;
+      color: #c2cbd5;
+      background: transparent;
+      border: 0;
+      border-radius: 6px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .booking-tab[aria-selected="true"] {
+      color: #061019;
+      background: #f28a24;
+    }
+
+    .booking-tab:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+
+    .booking-panel[hidden] { display: none; }
+
+    .booking-field label {
+      display: block;
+      color: #e4eaf0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .booking-field input,
+    .booking-field select {
+      width: 100%;
+      margin-top: 7px;
+      padding: 12px;
+      color: #fff;
+      background: rgba(2, 7, 12, .88);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    .booking-field input:focus,
+    .booking-field select:focus {
+      outline: 2px solid #56c8ff;
+      outline-offset: 1px;
+    }
+
+    .booking-field input[type="datetime-local"] { color-scheme: dark; }
+
+    .booking-note {
+      margin: 16px 0 0;
+      color: #c2cbd5;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .extras-intro {
+      margin: 0 0 12px;
+      color: #c2cbd5;
+      font-size: 14px;
+    }
+
+    .extra-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 0;
+      border-top: 1px solid rgba(255,255,255,.14);
+      color: #e4eaf0;
+    }
+
+    .extra-option span { display: flex; align-items: center; gap: 10px; }
+    .extra-option input { width: 17px; height: 17px; accent-color: #f28a24; }
+    .extra-option strong { color: #56c8ff; white-space: nowrap; }
+
+    .booking-fields {
+      display: grid;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .booking-summary {
+      margin-top: 22px;
+      padding: 16px;
+      text-align: center;
+      background: rgba(0, 0, 0, .3);
+      border-radius: 8px;
+    }
+
+    .booking-total {
+      margin-top: 4px;
+      color: #56c8ff;
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .booking-submit {
+      display: block;
+      margin-top: 16px;
+      padding: 14px 18px;
+      color: #111;
+      background: #f28a24;
+      border-radius: 6px;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .booking-submit:hover { background: #ffad52; transform: translateY(-2px); }
+
+    .add-to-cart {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px 18px;
+      color: #061019;
+      background: #56c8ff;
+      border: 0;
+      border-radius: 6px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .add-to-cart:hover { background: #8bdcff; transform: translateY(-2px); }
+
+    #cartStatus {
+      min-height: 20px;
+      margin: 10px 0 0;
+      color: #b7c1cc;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .cart {
+      max-width: 760px;
+      margin: 56px auto 0;
+      scroll-margin-top: 24px;
+    }
+
+    .cart-card { min-height: 0; margin-top: 22px; }
+
+    .cart-count {
+      margin-left: 8px;
+      color: #56c8ff;
+      font-size: .75em;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .cart-empty {
+      margin: 0;
+      padding: 20px 0;
+      color: #c2cbd5;
+      text-align: center;
+    }
+
+    .cart-item {
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,.14);
+    }
+
+    .cart-item:first-child { padding-top: 0; }
+
+    .cart-item h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+    }
+
+    .cart-item p {
+      margin: 4px 0;
+      color: #c2cbd5;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .cart-item-total {
+      margin-top: 8px;
+      color: #56c8ff;
+      font-weight: 800;
+    }
+
+    .cart-remove,
+    .cart-clear {
+      margin-top: 10px;
+      padding: 8px 12px;
+      color: #fff;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 5px;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .cart-remove:hover,
+    .cart-clear:hover { background: rgba(255,255,255,.16); }
+
+    .cart-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,.2);
+      font-weight: 700;
+    }
+
+    .cart-total {
+      color: #56c8ff;
+      font-size: 24px;
+    }
+
+    .cart-checkout[aria-disabled="true"] {
+      opacity: .45;
+      pointer-events: none;
+    }
+
+    footer {
+      padding: 20px 0;
+      color: #aab4bf;
+      border-top: 1px solid rgba(255,255,255,.16);
+      font-size: 13px;
+    }
+
+    @media (max-width: 760px) {
+      body { background-attachment: scroll; }
+      .site-nav { align-items: flex-start; }
+      .site-nav-links { gap: 8px 12px; }
+      .brand-inner { min-height: 170px; }
+      .brand-logo { width: 150px; height: 150px; }
+      header { min-height: 70px; padding: 18px 0; align-items: flex-start; justify-content: flex-start; }
+      header nav { gap: 10px; flex-wrap: wrap; justify-content: flex-start; }
+      header nav a { padding: 9px 12px; font-size: 14px; }
+      header nav .nav-cart { padding: 10px 16px; font-size: 16px; }
+      main { padding-top: 56px; }
+      .services { grid-template-columns: 1fr; }
+      .vehicle-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card { min-height: auto; }
+    }
+
+    @media (max-width: 460px) {
+      .site-nav { flex-direction: column; gap: 8px; }
+      .site-nav-links { justify-content: flex-start; }
+      .brand-inner { flex-direction: column; justify-content: center; gap: 8px; padding: 14px 0; text-align: center; }
+      .brand-name { font-size: clamp(28px, 8vw, 40px); }
+      header { flex-direction: column; }
+      header nav { justify-content: flex-start; }
+      h1 { letter-spacing: -1px; }
+      .vehicle-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Secciones del sitio">
+    <b class="site-nav-brand">JC CAR / TRUCK WASH</b>
+    <div class="site-nav-links">
+      <a href="./index.html" aria-current="page">Lavado</a>
+      <a href="./mecanica.html">Mecánica y Diagnóstico</a>
+      <a href="./mecanica.html#galeria">Galería</a>
+    </div>
+  </nav>
+
+  <div class="brand-bar">
+    <div class="brand-inner">
+      <img class="brand-logo" src="./logo-jc-carwash.png" alt="Logotipo de JC CAR / TRUCK WASH">
+      <span class="brand-name">JC CAR / TRUCK WASH</span>
+    </div>
+  </div>
+
+  <header>
+    <nav aria-label="Navegación principal">
+      <a href="#">Inicio</a>
+      <a class="active" href="#servicios" aria-current="page">Servicios</a>
+      <a href="#vehiculos">Vehículos</a>
+      <a href="#agenda">Agendar</a>
+      <a class="nav-cart" href="#carrito">Carrito (<span id="cartNavCount">0</span>)</a>
+    </nav>
+  </header>
+
+  <svg class="vehicle-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  </svg>
+
+  <main>
+    <p class="eyebrow">Cuidado automotriz premium</p>
+    <h1>Tu auto, como nuevo.</h1>
+    <p class="intro">
+      Limpieza y detailing profesional con atención al detalle.
+      Dale a tu vehículo el cuidado que merece.
+    </p>
+
+    <section class="services" id="servicios" aria-label="Nuestros servicios">
+      <article class="card">
+        <span class="number">01 / EXTERIOR</span>
+        <h2>Lavado premium</h2>
+        <p>Lavado a mano, limpieza de llantas y acabado brillante para tu vehículo.</p>
+      </article>
+      <article class="card">
+        <span class="number">02 / INTERIOR</span>
+        <h2>Detallado interior</h2>
+        <p>Aspirado profundo y limpieza cuidadosa de superficies, tapicería y cristales.</p>
+      </article>
+      <article class="card">
+        <span class="number">03 / PROTECCIÓN</span>
+        <h2>Brillo y protección</h2>
+        <p>Tratamientos para realzar la pintura y protegerla para que luzca impecable.</p>
+      </article>
+    </section>
+
+    <section class="mechanics-promo" aria-label="Diagnóstico y mecánica">
+      <div class="card mechanics-promo-card">
+        <h3>🔧 Diagnóstico y Mecánica Primaria</h3>
+        <p>Scanner automotriz, cambio de aceite, frenos y revisión completa</p>
+        <a class="contact" href="./mecanica.html">Ver servicios y galería →</a>
+      </div>
+    </section>
+
+    <a class="contact" href="#agenda">Agenda tu servicio</a>
+
+    <section class="vehicle-catalog" id="vehiculos" aria-labelledby="vehicles-title">
+      <h2 id="vehicles-title">Servicios por tipo de vehículo</h2>
+      <p class="vehicle-catalog-intro">Elige tu vehículo para ver su precio de lavado básico y continuar con la reserva.</p>
+      <div class="vehicle-grid">
+        <article class="card vehicle-card">
+          <img class="vehicle-illustration vehicle-photo" src="./auto-city-yaris.png" alt="Toyota Yaris, referencia para la categoría Auto City">
+          <h3>Auto City</h3>
+          <span class="vehicle-price">$15.000</span>
+          <p>Lavado para vehículos compactos y urbanos.</p>
+          <p class="vehicle-includes-title">Incluye el lavado básico:</p>
+          <ul class="vehicle-includes">
+            <li>Aspirado</li><li>Silicona</li><li>Ambientador</li><li>Renovador de neumáticos</li>
+          </ul>
+          <button class="vehicle-select" type="button" data-vehicle="Auto City" aria-pressed="false">Seleccionar vehículo</button>
+        </article>
+        <article class="card vehicle-card">
+          <img class="vehicle-illustration vehicle-photo" src="./sedan-reference.png" alt="Automóvil deportivo azul, referencia para la categoría sedán">
+          <h3>Sedán</h3>
+          <span class="vehicle-price">$20.000</span>
+          <p>Lavado para automóviles sedán.</p>
+          <p class="vehicle-includes-title">Incluye el lavado básico:</p>
+          <ul class="vehicle-includes">
+            <li>Aspirado</li><li>Silicona</li><li>Ambientador</li><li>Renovador de neumáticos</li>
+          </ul>
+          <button class="vehicle-select" type="button" data-vehicle="Sedán" aria-pressed="false">Seleccionar vehículo</button>
+        </article>
+        <article class="card vehicle-card">
+          <img class="vehicle-illustration vehicle-photo" src="./suv-reference.png" alt="SUV roja de referencia para la categoría camioneta">
+          <h3>SUV - Camioneta</h3>
+          <span class="vehicle-price">$25.000</span>
+          <p>Lavado para SUV y camionetas.</p>
+          <p class="vehicle-includes-title">Incluye el lavado básico:</p>
+          <ul class="vehicle-includes">
+            <li>Aspirado</li><li>Silicona</li><li>Ambientador</li><li>Renovador de neumáticos</li>
+          </ul>
+          <button class="vehicle-select" type="button" data-vehicle="SUV - Camioneta" aria-pressed="false">Seleccionar vehículo</button>
+        </article>
+        <article class="card vehicle-card">
+          <img class="vehicle-illustration vehicle-photo" src="./pickup-reference.png" alt="Camioneta pick-up de referencia">
+          <h3>Pick-Up</h3>
+          <span class="vehicle-price">$30.000</span>
+          <p>Lavado para camionetas pick-up.</p>
+          <p class="vehicle-includes-title">Incluye el lavado básico:</p>
+          <ul class="vehicle-includes">
+            <li>Aspirado</li><li>Silicona</li><li>Ambientador</li><li>Renovador de neumáticos</li>
+          </ul>
+          <button class="vehicle-select" type="button" data-vehicle="Pick-Up" aria-pressed="false">Seleccionar vehículo</button>
+        </article>
+        <article class="card vehicle-card">
+          <img class="vehicle-illustration vehicle-photo" src="./cargo-reference.png" alt="Furgón de carga ligera de referencia">
+          <h3>Carga Ligera</h3>
+          <span class="vehicle-price">$30.000</span>
+          <p>Lavado para furgones y vehículos de carga ligera.</p>
+          <p class="vehicle-includes-title">Incluye el lavado básico:</p>
+          <ul class="vehicle-includes">
+            <li>Aspirado</li><li>Silicona</li><li>Ambientador</li><li>Renovador de neumáticos</li>
+          </ul>
+          <button class="vehicle-select" type="button" data-vehicle="Carga Ligera" aria-pressed="false">Seleccionar vehículo</button>
+        </article>
+        <article class="card vehicle-card">
+          <img class="vehicle-illustration vehicle-photo" src="./truck-reference.png" alt="Camión de carga de referencia">
+          <h3>Camión</h3>
+          <span class="vehicle-price">$50.000</span>
+          <p>Lavado para vehículos de carga pesada.</p>
+          <p class="vehicle-includes-title">Incluye el lavado básico:</p>
+          <ul class="vehicle-includes">
+            <li>Aspirado</li><li>Silicona</li><li>Ambientador</li><li>Renovador de neumáticos</li>
+          </ul>
+          <button class="vehicle-select" type="button" data-vehicle="Camión" aria-pressed="false">Seleccionar vehículo</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="booking" id="agenda" aria-labelledby="booking-title">
+      <h2 id="booking-title">Agenda tu lavado</h2>
+      <p class="booking-intro">Elige el tipo de vehículo y agrega los servicios que necesitas. El total se actualizará automáticamente.</p>
+
+      <form class="card booking-card" id="bookingForm">
+        <div class="booking-tabs" role="tablist" aria-label="Servicios para tu reserva">
+          <button class="booking-tab" id="basicTab" type="button" role="tab" aria-selected="true" aria-controls="basicPanel" tabindex="0">Lavado básico</button>
+          <button class="booking-tab" id="extrasTab" type="button" role="tab" aria-selected="false" aria-controls="extrasPanel" tabindex="-1">Añadir servicios</button>
+        </div>
+
+        <div class="booking-panel" id="basicPanel" role="tabpanel" aria-labelledby="basicTab">
+          <div class="booking-field">
+            <label for="vehiculo">Tipo de vehículo</label>
+            <select id="vehiculo" name="vehiculo" required>
+              <option value="Auto City">Auto City — $15.000</option>
+              <option value="Sedán">Sedán — $20.000</option>
+              <option value="SUV - Camioneta">SUV - Camioneta — $25.000</option>
+              <option value="Pick-Up">Pick-Up — $30.000</option>
+              <option value="Carga Ligera">Carga Ligera — $30.000</option>
+              <option value="Camión">Camión — $50.000</option>
+            </select>
+          </div>
+          <p class="booking-note">El lavado básico incluye: lavado, aspirado, silicona, ambientador y renovador de neumáticos.</p>
+        </div>
+
+        <div class="booking-panel" id="extrasPanel" role="tabpanel" aria-labelledby="extrasTab" hidden>
+          <p class="extras-intro">Selecciona los servicios adicionales que quieres incluir:</p>
+          <div id="extras"></div>
+        </div>
+
+        <div class="booking-fields">
+          <div class="booking-field">
+            <label for="nombre">Tu nombre</label>
+            <input id="nombre" name="nombre" autocomplete="name" required>
+          </div>
+          <div class="booking-field">
+            <label for="patente">Patente</label>
+            <input id="patente" name="patente" placeholder="Ej: ABCD12" required>
+          </div>
+          <div class="booking-field">
+            <label for="fecha">Fecha y hora</label>
+            <input id="fecha" name="fecha" type="datetime-local" required>
+          </div>
+        </div>
+
+        <div class="booking-summary" aria-live="polite">
+          <div>Total de esta reserva</div>
+          <div class="booking-total" id="total">$15.000</div>
+        </div>
+        <button class="add-to-cart" id="addToCart" type="button">Añadir al carrito</button>
+        <p id="cartStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <section class="detailing" aria-labelledby="detailing-title">
+        <h2 id="detailing-title">Pulido y Detailing</h2>
+        <div class="card detailing-options">
+          <label class="detailing-option">
+            <span><input id="headlightPolish" type="checkbox" data-service="Pulido de focos" data-price="30000">Pulido de focos</span>
+            <strong class="detailing-price">$30.000</strong>
+          </label>
+          <label class="detailing-option">
+            <span><input type="radio" name="bodyPolish" value="0" data-service="Sin pulido de carrocería" checked>Sin pulido de carrocería</span>
+            <strong class="detailing-price">$0</strong>
+          </label>
+          <label class="detailing-option">
+            <span><input type="radio" name="bodyPolish" value="100000" data-service="Pulido de carrocería básico">Pulido de carrocería básico</span>
+            <strong class="detailing-price">$100.000</strong>
+          </label>
+          <label class="detailing-option">
+            <span><input type="radio" name="bodyPolish" value="150000" data-service="Pulido de carrocería + corrección de pintura 2 pasos">Pulido de carrocería + corrección de pintura 2 pasos</span>
+            <strong class="detailing-price">$150.000</strong>
+          </label>
+          <label class="detailing-option">
+            <span><input type="radio" name="bodyPolish" value="200000" data-service="Pulido de carrocería + corrección de pintura + brillo espejo + descontaminación de pintura">Pulido de carrocería + corrección de pintura + brillo espejo + descontaminación de pintura</span>
+            <strong class="detailing-price">$200.000</strong>
+          </label>
+        </div>
+      </section>
+    </section>
+
+    <section class="cart" id="carrito" aria-labelledby="cart-title">
+      <h2 id="cart-title">Carrito <span class="cart-count" id="cartCount">0 reservas</span></h2>
+      <div class="card cart-card">
+        <p class="cart-empty" id="cartEmpty">Tu carrito está vacío. Agrega una reserva para comenzar.</p>
+        <div id="cartItems" aria-live="polite"></div>
+        <div class="cart-summary">
+          <span>Total del carrito</span>
+          <span class="cart-total" id="cartTotal">$0</span>
+        </div>
+        <a class="booking-submit cart-checkout" id="checkoutWsp" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">Confirmar por WhatsApp</a>
+        <button class="cart-clear" id="clearCart" type="button" disabled>Vaciar carrito</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>JC CAR / TRUCK WASH · Cuidado que se nota</footer>
+  <script>
+    const BASE = {
+      "Auto City": 15000,
+      "Sedán": 20000,
+      "SUV - Camioneta": 25000,
+      "Pick-Up": 30000,
+      "Carga Ligera": 30000,
+      "Camión": 50000
+    };
+
+    const EXTRAS = [
+      { nombre: "Lavado de tapiz", precio: 40000 },
+      { nombre: "Lavado de motor", precio: 40000 },
+      { nombre: "Restauración de plásticos", precio: 25000 },
+      { nombre: "Desmanchado de piso", precio: 40000 }
+    ];
+
+    const WHATSAPP_NUMBER = "56966330995";
+    const form = document.getElementById("bookingForm");
+    const vehicleSelect = document.getElementById("vehiculo");
+    const extrasContainer = document.getElementById("extras");
+    const addToCartButton = document.getElementById("addToCart");
+    const cartItemsContainer = document.getElementById("cartItems");
+    const cartEmptyMessage = document.getElementById("cartEmpty");
+    const checkoutLink = document.getElementById("checkoutWsp");
+    const cartStatus = document.getElementById("cartStatus");
+    const currency = new Intl.NumberFormat("es-CL");
+    let cart = [];
+    let nextCartItemId = 1;
+
+    function formatPrice(price) {
+      return "$" + currency.format(price);
+    }
+
+    function renderExtras() {
+      EXTRAS.forEach((service, index) => {
+        const label = document.createElement("label");
+        label.className = "extra-option";
+
+        const name = document.createElement("span");
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "extra";
+        checkbox.value = String(index);
+        name.append(checkbox, document.createTextNode(service.nombre));
+
+        const price = document.createElement("strong");
+        price.textContent = formatPrice(service.precio);
+        label.append(name, price);
+        extrasContainer.append(label);
+      });
+    }
+
+    function updateBooking() {
+      let total = BASE[vehicleSelect.value];
+
+      extrasContainer.querySelectorAll(".extra:checked").forEach((checkbox) => {
+        const service = EXTRAS[Number(checkbox.value)];
+        total += service.precio;
+      });
+
+      const selectedDetailing = getSelectedDetailing();
+      total += selectedDetailing.reduce((sum, service) => sum + service.precio, 0);
+
+      document.getElementById("total").textContent = formatPrice(total);
+      document.querySelectorAll(".vehicle-select").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.vehicle === vehicleSelect.value));
+      });
+    }
+
+    function getSelectedDetailing() {
+      const selected = [];
+      const headlightPolish = document.getElementById("headlightPolish");
+      if (headlightPolish.checked) {
+        selected.push({
+          nombre: headlightPolish.dataset.service,
+          precio: Number(headlightPolish.dataset.price)
+        });
+      }
+
+      const bodyPolish = document.querySelector('input[name="bodyPolish"]:checked');
+      const bodyPolishPrice = Number(bodyPolish.value);
+      if (bodyPolishPrice > 0) {
+        selected.push({
+          nombre: bodyPolish.dataset.service,
+          precio: bodyPolishPrice
+        });
+      }
+
+      return selected;
+    }
+
+    function renderCart() {
+      cartItemsContainer.replaceChildren();
+      cartEmptyMessage.hidden = cart.length > 0;
+
+      const count = cart.length;
+      document.getElementById("cartCount").textContent = `${count} ${count === 1 ? "reserva" : "reservas"}`;
+      document.getElementById("cartNavCount").textContent = String(count);
+      document.getElementById("cartTotal").textContent = formatPrice(
+        cart.reduce((sum, item) => sum + item.total, 0)
+      );
+      document.getElementById("clearCart").disabled = count === 0;
+
+      cart.forEach((item, index) => {
+        const article = document.createElement("article");
+        article.className = "cart-item";
+
+        const title = document.createElement("h3");
+        title.textContent = `Reserva ${index + 1} · ${item.vehicle}`;
+
+        const details = document.createElement("p");
+        details.textContent = `${item.name} · Patente ${item.plate} · ${item.date}`;
+
+        const services = document.createElement("p");
+        services.textContent = [
+          `Lavado básico: ${formatPrice(BASE[item.vehicle])}`,
+          ...item.extras.map((service) => `${service.nombre}: ${formatPrice(service.precio)}`),
+          ...item.detailing.map((service) => `${service.nombre}: ${formatPrice(service.precio)}`)
+        ].join(" · ");
+
+        const total = document.createElement("div");
+        total.className = "cart-item-total";
+        total.textContent = formatPrice(item.total);
+
+        const removeButton = document.createElement("button");
+        removeButton.className = "cart-remove";
+        removeButton.type = "button";
+        removeButton.dataset.removeId = String(item.id);
+        removeButton.textContent = "Quitar reserva";
+
+        article.append(title, details, services, total, removeButton);
+        cartItemsContainer.append(article);
+      });
+
+      const message = [
+        "Hola JC CAR / TRUCK WASH, quiero agendar:",
+        "",
+        ...cart.map((item, index) => [
+          `Reserva ${index + 1} — ${item.vehicle}`,
+          `Lavado básico: ${formatPrice(BASE[item.vehicle])}`,
+          ...item.extras.map((service) => `${service.nombre}: ${formatPrice(service.precio)}`),
+          ...item.detailing.map((service) => `${service.nombre}: ${formatPrice(service.precio)}`),
+          `Nombre: ${item.name}`,
+          `Patente: ${item.plate}`,
+          `Fecha/hora: ${item.date}`,
+          `Subtotal: ${formatPrice(item.total)}`
+        ].join("\n")),
+        "",
+        `TOTAL: ${formatPrice(cart.reduce((sum, item) => sum + item.total, 0))}`
+      ].join("\n");
+      checkoutLink.href = count
+        ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
+        : "#";
+      checkoutLink.setAttribute("aria-disabled", String(count === 0));
+      checkoutLink.tabIndex = count ? 0 : -1;
+    }
+
+    function activateTab(activeTab) {
+      document.querySelectorAll(".booking-tab").forEach((tab) => {
+        const selected = tab === activeTab;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
+      });
+    }
+
+    document.querySelectorAll(".booking-tab").forEach((tab, index, tabs) => {
+      tab.addEventListener("click", () => activateTab(tab));
+      tab.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        const direction = event.key === "ArrowRight" ? 1 : -1;
+        const nextTab = tabs[(index + direction + tabs.length) % tabs.length];
+        activateTab(nextTab);
+        nextTab.focus();
+      });
+    });
+
+    document.querySelectorAll(".vehicle-select").forEach((button) => {
+      button.addEventListener("click", () => {
+        vehicleSelect.value = button.dataset.vehicle;
+        activateTab(document.getElementById("basicTab"));
+        updateBooking();
+        cartStatus.textContent = `${button.dataset.vehicle} seleccionado. Completa los datos para agregarlo al carrito.`;
+        document.getElementById("agenda").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    form.addEventListener("input", updateBooking);
+    form.addEventListener("change", updateBooking);
+    document.querySelectorAll(".detailing-option input").forEach((input) => {
+      input.addEventListener("change", updateBooking);
+    });
+    addToCartButton.addEventListener("click", (event) => {
+      if (!form.reportValidity()) {
+        event.preventDefault();
+        return;
+      }
+      const selectedExtras = Array.from(extrasContainer.querySelectorAll(".extra:checked"))
+        .map((checkbox) => EXTRAS[Number(checkbox.value)]);
+      const selectedDetailing = getSelectedDetailing();
+      const total = BASE[vehicleSelect.value]
+        + selectedExtras.reduce((sum, service) => sum + service.precio, 0)
+        + selectedDetailing.reduce((sum, service) => sum + service.precio, 0);
+
+      cart.push({
+        id: nextCartItemId++,
+        vehicle: vehicleSelect.value,
+        extras: selectedExtras,
+        detailing: selectedDetailing,
+        name: document.getElementById("nombre").value.trim(),
+        plate: document.getElementById("patente").value.trim(),
+        date: document.getElementById("fecha").value,
+        total
+      });
+      renderCart();
+      cartStatus.textContent = "Reserva agregada al carrito.";
+    });
+
+    cartItemsContainer.addEventListener("click", (event) => {
+      const removeButton = event.target.closest("button[data-remove-id]");
+      if (!removeButton) return;
+      const itemId = Number(removeButton.dataset.removeId);
+      cart = cart.filter((item) => item.id !== itemId);
+      renderCart();
+    });
+
+    document.getElementById("clearCart").addEventListener("click", () => {
+      cart = [];
+      renderCart();
+      cartStatus.textContent = "Carrito vacío.";
+    });
+
+    checkoutLink.addEventListener("click", (event) => {
+      if (cart.length === 0) event.preventDefault();
+    });
+
+    renderExtras();
+    updateBooking();
+    renderCart();
+  </script>
+</body>
+</html>
